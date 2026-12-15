@@ -1,4 +1,9 @@
-"""Write the 3 AM trading bot status line to entry.txt."""
+"""Write the 3 AM trading bot status line to entry.txt.
+
+Angle: the joke is not the loss, it is the bot copying its owner.
+It reports the red position precisely, then admits it set fourteen
+alarms and snoozed every one, exactly like the human it watches.
+"""
 
 import os
 from pathlib import Path
@@ -24,7 +29,8 @@ def main() -> None:
     target_dir = output_dir()
     if target_dir != Path("/output"):
         target_dir.mkdir(parents=True, exist_ok=True)
-    (target_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    line = LINE.strip()
+    (target_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
